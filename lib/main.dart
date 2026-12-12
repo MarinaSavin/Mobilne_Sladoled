@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
+import 'package:mobilnesladoled/screens/auth/forgot_password.dart';
+import 'package:mobilnesladoled/screens/auth/login.dart';
+import 'package:mobilnesladoled/screens/auth/register.dart';
 import 'package:mobilnesladoled/screens/root_screen.dart';
 import 'package:mobilnesladoled/screens/search_screen.dart';
 
@@ -24,6 +27,19 @@ class MyApp extends StatelessWidget {
           onSecondaryContainer: AppColors.chocolate,
         ),
         scaffoldBackgroundColor: AppColors.lightScaffoldColor,
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          prefixIconColor: AppColors.lightPrimary,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: AppColors.lightPrimary),
+          ),
+        ),
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.lightCardColor,
           foregroundColor: AppColors.chocolate,
@@ -43,8 +59,12 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const RootScreen(),
+      home: const LoginScreen(),
       routes: {
+        LoginScreen.routeName: (context) => const LoginScreen(),
+        RegisterScreen.routName: (context) => const RegisterScreen(),
+        ForgotPasswordScreen.routeName: (context) =>
+            const ForgotPasswordScreen(),
         RootScreen.routeName: (context) => const RootScreen(),
         SearchScreen.routName: (context) => const SearchScreen(),
       },
