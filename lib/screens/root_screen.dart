@@ -44,9 +44,9 @@ class _RootScreenState extends State<RootScreen> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentScreen,
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        elevation: 10,
-        height: kBottomNavigationBarHeight,
+        backgroundColor: Colors.white,
+        elevation: 0,
+        height: 72,
         onDestinationSelected: (index) {
           setState(() {
             currentScreen = index;
