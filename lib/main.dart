@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/screens/auth/forgot_password.dart';
 import 'package:mobilnesladoled/screens/auth/login.dart';
@@ -15,59 +17,62 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Ice Shop',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.lightPrimary,
-          primary: AppColors.lightPrimary,
-          onSurface: AppColors.chocolate,
-          secondaryContainer: AppColors.mint,
-          onSecondaryContainer: AppColors.chocolate,
-        ),
-        scaffoldBackgroundColor: AppColors.lightScaffoldColor,
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          prefixIconColor: AppColors.lightPrimary,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide.none,
+    return ChangeNotifierProvider(
+      create: (context) => ProductsProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Ice Shop',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: AppColors.lightPrimary,
+            primary: AppColors.lightPrimary,
+            onSurface: AppColors.chocolate,
+            secondaryContainer: AppColors.mint,
+            onSecondaryContainer: AppColors.chocolate,
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: const BorderSide(color: AppColors.lightPrimary),
-          ),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.lightCardColor,
-          foregroundColor: AppColors.chocolate,
-          centerTitle: true,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.lightPrimary,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-            textStyle: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+          scaffoldBackgroundColor: AppColors.lightScaffoldColor,
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: Colors.white,
+            prefixIconColor: AppColors.lightPrimary,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: const BorderSide(color: AppColors.lightPrimary),
             ),
           ),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: AppColors.lightCardColor,
+            foregroundColor: AppColors.chocolate,
+            centerTitle: true,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.lightPrimary,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          useMaterial3: true,
         ),
-        useMaterial3: true,
+        home: const LoginScreen(),
+        routes: {
+          LoginScreen.routeName: (context) => const LoginScreen(),
+          RegisterScreen.routName: (context) => const RegisterScreen(),
+          ForgotPasswordScreen.routeName: (context) =>
+              const ForgotPasswordScreen(),
+          RootScreen.routeName: (context) => const RootScreen(),
+          SearchScreen.routName: (context) => const SearchScreen(),
+        },
       ),
-      home: const LoginScreen(),
-      routes: {
-        LoginScreen.routeName: (context) => const LoginScreen(),
-        RegisterScreen.routName: (context) => const RegisterScreen(),
-        ForgotPasswordScreen.routeName: (context) =>
-            const ForgotPasswordScreen(),
-        RootScreen.routeName: (context) => const RootScreen(),
-        SearchScreen.routName: (context) => const SearchScreen(),
-      },
     );
   }
 }
