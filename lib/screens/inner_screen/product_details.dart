@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobilnesladoled/consts/app_colors.dart';
+import 'package:mobilnesladoled/consts/app_constants.dart';
+import 'package:mobilnesladoled/models/addon_model.dart';
+import 'package:mobilnesladoled/models/product_model.dart';
+import 'package:mobilnesladoled/providers/products_provider.dart';
+import 'package:mobilnesladoled/widgets/subtitle_text.dart';
+import 'package:mobilnesladoled/widgets/title_text.dart';
+
+class ProductDetailsScreen extends StatefulWidget {
+  static const routName = "/ProductDetailsScreen";
+  const ProductDetailsScreen({super.key});
+
+  @override
+  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+}
+
+class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  String packaging = "Čašica";
+  final List<ProductModel> extraScoops = [];
+  final List<AddonModel> selectedAddons = [];
+
+  void changePortion(int numberOfScoops, ProductModel product) {
+    setState(() {
+      while (extraScoops.length + 1 < numberOfScoops) {
+        extraScoops.add(product);
+      }
+      while (extraScoops.length + 1 > numberOfScoops) {
+        extraScoops.removeLast();
+      }
+    });
+  }
+
+  int calculatePrice(int firstScoopPrice) {
+    int total = firstScoopPrice;
+    for (final scoop in extraScoops) {
+      total += scoop.productPrice;
+    }
+    for (final addon in selectedAddons) {
+      total += addon.price;
+    }
+    return total;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+    final productsProvider = Provider.of<ProductsProvider>(context);
+    final productId = ModalRoute.of(context)!.settings.arguments as String;
+    final getCurrProduct = productsProvider.findByProductId(productId);
+
+    if (getCurrProduct == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text("Ice Shop")),
+        body: const Center(child: Text("Proizvod nije pronađen")),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(Icons.arrow_back_ios, size: 20),
+        ),
+        title: const Text("Ice Shop"),
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 540),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    getCurrProduct.productImage,
+                    height: size.height * 0.38,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: TitlesTextWidget(
+                        label: getCurrProduct.productTitle,
+                      ),
+                    ),
+                    SubtitleTextWidget(
+                      label: "${getCurrProduct.productPrice} RSD / kugla",
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.lightPrimary,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                SubtitleTextWidget(
+                  label: getCurrProduct.productCategory,
+                  fontSize: 15,
+                ),
+                const SizedBox(height: 8),
+                SubtitleTextWidget(label: getCurrProduct.productDescription),
+                if (getCurrProduct.allergens.isNotEmpty)
+                  Text("Alergeni: ${getCurrProduct.allergens.join(', ')}"),
+                const SizedBox(height: 20),
+                if (!getCurrProduct.isAvailable)
+                  const TitlesTextWidget(label: "Trenutno nedostupno")
+                else ...[
+                  const TitlesTextWidget(label: "Pakovanje"),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final option in ["Čašica", "Kornet"])
+                        ChoiceChip(
+                          label: Text(option),
+                          selected: packaging == option,
+                          onSelected: (value) {
+                            setState(() {
+                              packaging = option;
+                            });
+                          },
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const TitlesTextWidget(label: "Veličina porcije"),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (int number = 1; number <= 3; number++)
+                        ChoiceChip(
+                          label: Text(
+                            number == 1 ? "1 kugla" : "$number kugle",
+                          ),
+                          selected: extraScoops.length + 1 == number,
+                          onSelected: (value) {
+                            changePortion(number, getCurrProduct);
+                          },
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  SubtitleTextWidget(
+                    label: "1. kugla – ${getCurrProduct.productTitle}",
+                  ),
+                  for (int index = 0; index < extraScoops.length; index++)
+                    DropdownButton<ProductModel>(
+                      isExpanded: true,
+                      value: extraScoops[index],
+                      items: [
+                        for (final product in productsProvider.getProducts)
+                          if (product.isAvailable)
+                            DropdownMenuItem(
+                              value: product,
+                              child: Text(
+                                "${index + 2}. kugla – ${product.productTitle} (${product.productPrice} RSD)",
+                              ),
+                            ),
+                      ],
+                      onChanged: (product) {
+                        if (product != null) {
+                          setState(() {
+                            extraScoops[index] = product;
+                          });
+                        }
+                      },
+                    ),
+                  const SizedBox(height: 20),
+                  const TitlesTextWidget(label: "Prelivi i dodaci"),
+                  for (final addon in AppConstants.addonsList)
+                    if (addon.isAvailable)
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(addon.name),
+                        subtitle: Text("+ ${addon.price} RSD"),
+                        value: selectedAddons.contains(addon),
+                        onChanged: (value) {
+                          setState(() {
+                            if (value == true) {
+                              selectedAddons.add(addon);
+                            } else {
+                              selectedAddons.remove(addon);
+                            }
+                          });
+                        },
+                      ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: getCurrProduct.isAvailable
+          ? SafeArea(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                color: AppColors.lightCardColor,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 10,
+                  children: [
+                    SubtitleTextWidget(label: packaging),
+                    TitlesTextWidget(
+                      fontSize: 18,
+                      label:
+                          "Ukupno: ${calculatePrice(getCurrProduct.productPrice)} RSD",
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : null,
+    );
+  }
+}

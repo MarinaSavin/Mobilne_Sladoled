@@ -1,9 +1,10 @@
+import 'package:mobilnesladoled/widgets/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:mobilnesladoled/widgets/subtitle_text.dart';
-import 'package:mobilnesladoled/widgets/title_text.dart';
+import 'package:mobilnesladoled/screens/inner_screen/product_details.dart';
 
 class ProductWidget extends StatefulWidget {
   const ProductWidget({super.key, required this.productId});
@@ -25,20 +26,10 @@ class _ProductWidgetState extends State<ProductWidget> {
             padding: const EdgeInsets.all(0.0),
             child: GestureDetector(
               onTap: () {
-                showModalBottomSheet(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (context) {
-                    return SafeArea(
-                      child: ListTile(
-                        title: TitlesTextWidget(
-                          label: getCurrProduct.productTitle,
-                        ),
-                        subtitle: Text(getCurrProduct.productDescription),
-                        trailing: Text("${getCurrProduct.productPrice} RSD"),
-                      ),
-                    );
-                  },
+                Navigator.pushNamed(
+                  context,
+                  ProductDetailsScreen.routName,
+                  arguments: widget.productId,
                 );
               },
               child: Column(

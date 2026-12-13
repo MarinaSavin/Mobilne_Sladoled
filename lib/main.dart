@@ -6,6 +6,7 @@ import 'package:mobilnesladoled/screens/auth/forgot_password.dart';
 import 'package:mobilnesladoled/screens/auth/login.dart';
 import 'package:mobilnesladoled/screens/auth/register.dart';
 import 'package:mobilnesladoled/screens/root_screen.dart';
+import 'package:mobilnesladoled/screens/inner_screen/product_details.dart';
 import 'package:mobilnesladoled/screens/search_screen.dart';
 
 void main() {
@@ -65,6 +66,8 @@ class MyApp extends StatelessWidget {
         ),
         home: const LoginScreen(),
         routes: {
+          ProductDetailsScreen.routName: (context) =>
+              const ProductDetailsScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
           RegisterScreen.routName: (context) => const RegisterScreen(),
           ForgotPasswordScreen.routeName: (context) =>

@@ -1,7 +1,15 @@
+import 'package:mobilnesladoled/models/addon_model.dart';
 import 'package:mobilnesladoled/models/categories_model.dart';
 import 'package:mobilnesladoled/services/assets_manager.dart';
 
 class AppConstants {
+  static final List<AddonModel> addonsList = [
+    AddonModel(id: "1", name: "Čokoladni preliv", price: 50),
+    AddonModel(id: "2", name: "Preliv od jagode", price: 50),
+    AddonModel(id: "3", name: "Mleveni keks", price: 40),
+    AddonModel(id: "4", name: "Šlag", price: 60),
+  ];
+
   static const List<String> bannersImages = [
     AssetsManager.strawberry,
     AssetsManager.mango,

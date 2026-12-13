@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/models/product_model.dart';
 import 'package:mobilnesladoled/widgets/subtitle_text.dart';
-import 'package:mobilnesladoled/widgets/title_text.dart';
+import 'package:mobilnesladoled/screens/inner_screen/product_details.dart';
 
 class LatestArrivalProductsWidget extends StatelessWidget {
   const LatestArrivalProductsWidget({super.key});
@@ -16,18 +16,10 @@ class LatestArrivalProductsWidget extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: GestureDetector(
         onTap: () {
-          showModalBottomSheet(
-            context: context,
-            showDragHandle: true,
-            builder: (context) {
-              return SafeArea(
-                child: ListTile(
-                  title: TitlesTextWidget(label: productModel.productTitle),
-                  subtitle: Text(productModel.productDescription),
-                  trailing: Text("${productModel.productPrice} RSD"),
-                ),
-              );
-            },
+          Navigator.pushNamed(
+            context,
+            ProductDetailsScreen.routName,
+            arguments: productModel.productId,
           );
         },
         child: SizedBox(
