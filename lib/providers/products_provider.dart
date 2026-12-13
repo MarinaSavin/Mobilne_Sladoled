@@ -63,9 +63,35 @@ class ProductsProvider with ChangeNotifier {
   ];
   List<ProductModel> get getProducts => _products;
 
-  List<ProductModel> findByCategory(String category) {
-    return _products
-        .where((product) => product.productCategory == category)
+  ProductModel? findByProductId(String productId) {
+    if (_products.where((element) => element.productId == productId).isEmpty) {
+      return null;
+    }
+    return _products.firstWhere((element) => element.productId == productId);
+  }
+
+  List<ProductModel> findByCategory({required String categoryName}) {
+    List<ProductModel> categoryList = _products
+        .where(
+          (element) => element.productCategory.toLowerCase().contains(
+            categoryName.toLowerCase(),
+          ),
+        )
         .toList();
+    return categoryList;
+  }
+
+  List<ProductModel> searchQuery({
+    required String searchText,
+    required List<ProductModel> passedList,
+  }) {
+    List<ProductModel> searchList = passedList
+        .where(
+          (element) => element.productTitle.toLowerCase().contains(
+            searchText.trim().toLowerCase(),
+          ),
+        )
+        .toList();
+    return searchList;
   }
 }
