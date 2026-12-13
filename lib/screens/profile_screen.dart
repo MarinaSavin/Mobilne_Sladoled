@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
 import 'package:mobilnesladoled/screens/auth/login.dart';
 import 'package:mobilnesladoled/widgets/title_text.dart';
@@ -25,11 +27,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
             if (user != null) Text(user.userEmail),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                context,
-                LoginScreen.routeName,
-                (route) => false,
-              ),
+              onPressed: () {
+                final cartProvider = Provider.of<CartProvider>(
+                  context,
+                  listen: false,
+                );
+                cartProvider.isLoggedIn = false;
+                cartProvider.clearLocalCart();
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  LoginScreen.routeName,
+                  (route) => false,
+                );
+              },
               child: Text(user == null ? "Prijavi se" : "Odjavi se"),
             ),
           ],

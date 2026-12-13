@@ -1,3 +1,5 @@
+import 'package:provider/provider.dart';
+import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/consts/validator.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
@@ -38,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
       userCart: [],
       userWish: [],
     );
+    Provider.of<CartProvider>(context, listen: false).isLoggedIn = true;
     Navigator.pushNamedAndRemoveUntil(
       context,
       RootScreen.routeName,

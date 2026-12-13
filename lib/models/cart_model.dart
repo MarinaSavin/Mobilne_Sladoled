@@ -3,7 +3,9 @@ import 'package:mobilnesladoled/models/addon_model.dart';
 
 class CartModel with ChangeNotifier {
   final String cartId, productId, portionSize;
-  final int quantity, portionPrice;
+  final String packaging;
+  int quantity;
+  final int portionPrice;
   final List<String> flavors;
   final List<AddonModel> addons;
 
@@ -12,6 +14,7 @@ class CartModel with ChangeNotifier {
     required this.productId,
     required this.quantity,
     required this.portionSize,
+    required this.packaging,
     required this.portionPrice,
     required this.flavors,
     this.addons = const [],

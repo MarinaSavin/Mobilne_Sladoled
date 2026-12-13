@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:mobilnesladoled/screens/cart/cart_screen.dart';
 import 'package:mobilnesladoled/screens/home_screen.dart';
 import 'package:mobilnesladoled/screens/profile_screen.dart';
@@ -36,6 +38,7 @@ class _RootScreenState extends State<RootScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final cartProvider = Provider.of<CartProvider>(context);
     return Scaffold(
       body: PageView(
         physics: const NeverScrollableScrollPhysics(),
@@ -64,9 +67,16 @@ class _RootScreenState extends State<RootScreen> {
             icon: Icon(Icons.search_outlined),
             label: "Pretraga",
           ),
-          const NavigationDestination(
-            selectedIcon: Icon(Icons.shopping_bag),
-            icon: Icon(Icons.shopping_bag_outlined),
+          NavigationDestination(
+            icon: Badge.count(
+              count: cartProvider.getQty(),
+              isLabelVisible: cartProvider.getQty() > 0,
+              child: Icon(
+                currentScreen == 2
+                    ? Icons.shopping_bag
+                    : Icons.shopping_bag_outlined,
+              ),
+            ),
             label: "Korpa",
           ),
           const NavigationDestination(

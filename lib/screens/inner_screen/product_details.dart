@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/consts/app_constants.dart';
 import 'package:mobilnesladoled/models/addon_model.dart';
+import 'package:mobilnesladoled/models/cart_model.dart';
+import 'package:mobilnesladoled/providers/cart_provider.dart';
+import 'package:mobilnesladoled/screens/auth/login.dart';
 import 'package:mobilnesladoled/models/product_model.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:mobilnesladoled/widgets/subtitle_text.dart';
@@ -20,6 +23,27 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   String packaging = "Čašica";
   final List<ProductModel> extraScoops = [];
   final List<AddonModel> selectedAddons = [];
+  CartModel? editedItem;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final arguments = ModalRoute.of(context)!.settings.arguments;
+    if (arguments is CartModel && editedItem == null) {
+      editedItem = arguments;
+      packaging = arguments.packaging;
+      selectedAddons.addAll(arguments.addons);
+      final products = Provider.of<ProductsProvider>(
+        context,
+        listen: false,
+      ).getProducts;
+      for (final name in arguments.flavors.skip(1)) {
+        extraScoops.add(
+          products.firstWhere((product) => product.productTitle == name),
+        );
+      }
+    }
+  }
 
   void changePortion(int numberOfScoops, ProductModel product) {
     setState(() {
@@ -32,22 +56,35 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     });
   }
 
-  int calculatePrice(int firstScoopPrice) {
-    int total = firstScoopPrice;
+  CartModel createCartItem(ProductModel product) {
+    int portionPrice = product.productPrice;
+    final flavors = [product.productTitle];
     for (final scoop in extraScoops) {
-      total += scoop.productPrice;
+      portionPrice += scoop.productPrice;
+      flavors.add(scoop.productTitle);
     }
-    for (final addon in selectedAddons) {
-      total += addon.price;
-    }
-    return total;
+    return CartModel(
+      cartId:
+          editedItem?.cartId ??
+          DateTime.now().microsecondsSinceEpoch.toString(),
+      productId: product.productId,
+      packaging: packaging,
+      portionSize: flavors.length == 1 ? "1 kugla" : "${flavors.length} kugle",
+      portionPrice: portionPrice,
+      quantity: editedItem?.quantity ?? 1,
+      flavors: flavors,
+      addons: List.of(selectedAddons),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     final productsProvider = Provider.of<ProductsProvider>(context);
-    final productId = ModalRoute.of(context)!.settings.arguments as String;
+    final cartProvider = Provider.of<CartProvider>(context);
+    final productId =
+        editedItem?.productId ??
+        ModalRoute.of(context)!.settings.arguments as String;
     final getCurrProduct = productsProvider.findByProductId(productId);
 
     if (getCurrProduct == null) {
@@ -57,6 +94,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       );
     }
 
+    final cartItem = createCartItem(getCurrProduct);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -206,12 +244,48 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 child: Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   spacing: 10,
+                  runSpacing: 8,
                   children: [
-                    SubtitleTextWidget(label: packaging),
+                    SubtitleTextWidget(
+                      label: "${cartItem.quantity} × $packaging",
+                    ),
                     TitlesTextWidget(
                       fontSize: 18,
-                      label:
-                          "Ukupno: ${calculatePrice(getCurrProduct.productPrice)} RSD",
+                      label: "Ukupno: ${cartItem.totalPrice} RSD",
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          if (!cartProvider.isLoggedIn) {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              LoginScreen.routeName,
+                              (route) => false,
+                            );
+                            return;
+                          }
+                          cartProvider.addProductToCart(cartItem);
+                          Navigator.pop(context);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                editedItem == null
+                                    ? "Dodato u korpu"
+                                    : "Izmene su sačuvane",
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          !cartProvider.isLoggedIn
+                              ? "Prijavi se za kupovinu"
+                              : editedItem == null
+                              ? "Dodaj u korpu"
+                              : "Sačuvaj izmene",
+                        ),
+                      ),
                     ),
                   ],
                 ),
