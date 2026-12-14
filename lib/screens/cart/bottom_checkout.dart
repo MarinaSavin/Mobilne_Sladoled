@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/screens/cart/checkout_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
@@ -17,9 +18,19 @@ class CartBottomSheetWidget extends StatelessWidget {
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
         spacing: 10,
+        runSpacing: 8,
         children: [
           SubtitleTextWidget(label: "Porcija: ${cartProvider.getQty()}"),
           TitlesTextWidget(label: "Ukupno: ${cartProvider.getTotal()} RSD"),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, CheckoutScreen.routeName);
+              },
+              child: const Text("Pregled porudžbine"),
+            ),
+          ),
         ],
       ),
     );

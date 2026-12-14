@@ -1,5 +1,5 @@
 import 'package:provider/provider.dart';
-import 'package:mobilnesladoled/providers/cart_provider.dart';
+import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/consts/validator.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
@@ -32,7 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     final email = _emailController.text.trim();
     final user = UserModel(
-      userId: email,
+      userId: DateTime.now().microsecondsSinceEpoch.toString(),
       userName: email.split('@').first,
       userEmail: email,
       userImage: "",
@@ -40,12 +40,11 @@ class _LoginScreenState extends State<LoginScreen> {
       userCart: [],
       userWish: [],
     );
-    Provider.of<CartProvider>(context, listen: false).isLoggedIn = true;
+    Provider.of<UserProvider>(context, listen: false).login(user);
     Navigator.pushNamedAndRemoveUntil(
       context,
       RootScreen.routeName,
       (route) => false,
-      arguments: user,
     );
   }
 

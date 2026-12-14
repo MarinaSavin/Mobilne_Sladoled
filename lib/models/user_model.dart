@@ -3,7 +3,8 @@ import 'package:mobilnesladoled/models/wishlist_model.dart';
 import 'package:flutter/material.dart';
 
 class UserModel with ChangeNotifier {
-  final String userId, userName, userImage, userEmail;
+  final String userId, userImage;
+  String userName, userEmail;
   final DateTime createdAt;
   final List<CartModel> userCart;
   final List<WishlistModel> userWish;

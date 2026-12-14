@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/user_provider.dart';
+import 'package:mobilnesladoled/providers/order_provider.dart';
+import 'package:mobilnesladoled/screens/cart/checkout_screen.dart';
+import 'package:mobilnesladoled/screens/inner_screen/orders/orders_screen.dart';
 import 'package:mobilnesladoled/providers/wishlist_provider.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:mobilnesladoled/screens/inner_screen/wishlist.dart';
@@ -25,6 +29,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => OrderProvider()),
         ChangeNotifierProvider(create: (context) => ProductsProvider()),
         ChangeNotifierProvider(create: (context) => CartProvider()),
         ChangeNotifierProvider(create: (context) => WishlistProvider()),
@@ -76,6 +82,8 @@ class MyApp extends StatelessWidget {
         ),
         home: const LoginScreen(),
         routes: {
+          CheckoutScreen.routeName: (context) => const CheckoutScreen(),
+          OrdersScreen.routeName: (context) => const OrdersScreen(),
           WishlistScreen.routName: (context) => const WishlistScreen(),
           ViewedRecentlyScreen.routName: (context) =>
               const ViewedRecentlyScreen(),

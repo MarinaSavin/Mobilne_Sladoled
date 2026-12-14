@@ -1,5 +1,5 @@
 import 'package:provider/provider.dart';
-import 'package:mobilnesladoled/providers/cart_provider.dart';
+import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/consts/validator.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
@@ -34,8 +34,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _submitForm() {
     if (!_formKey.currentState!.validate()) return;
     final email = _emailController.text.trim();
+    if (Provider.of<UserProvider>(context, listen: false).emailInUse(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Ova email adresa je već registrovana.")),
+      );
+      return;
+    }
     final user = UserModel(
-      userId: email,
+      userId: DateTime.now().microsecondsSinceEpoch.toString(),
       userName: _nameController.text.trim(),
       userEmail: email,
       userImage: "",
@@ -43,12 +49,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
       userCart: [],
       userWish: [],
     );
-    Provider.of<CartProvider>(context, listen: false).isLoggedIn = true;
+    Provider.of<UserProvider>(context, listen: false).login(user);
     Navigator.pushNamedAndRemoveUntil(
       context,
       RootScreen.routeName,
       (route) => false,
-      arguments: user,
     );
   }
 

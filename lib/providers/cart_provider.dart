@@ -5,10 +5,7 @@ class CartProvider with ChangeNotifier {
   final Map<String, CartModel> _cartItems = {};
   Map<String, CartModel> get getCartitems => _cartItems;
 
-  bool isLoggedIn = false;
-
   void addProductToCart(CartModel item) {
-    if (!isLoggedIn) return;
     _cartItems[item.cartId] = item;
     notifyListeners();
   }

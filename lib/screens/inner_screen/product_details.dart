@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:provider/provider.dart';
@@ -84,6 +85,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     Size size = MediaQuery.of(context).size;
     final productsProvider = Provider.of<ProductsProvider>(context);
     final cartProvider = Provider.of<CartProvider>(context);
+    final user = Provider.of<UserProvider>(context).getUserModel;
     final productId =
         editedItem?.productId ??
         ModalRoute.of(context)!.settings.arguments as String;
@@ -262,7 +264,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () {
-                          if (!cartProvider.isLoggedIn) {
+                          if (user == null) {
                             Provider.of<ViewedProdProvider>(
                               context,
                               listen: false,
@@ -288,7 +290,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           );
                         },
                         child: Text(
-                          !cartProvider.isLoggedIn
+                          user == null
                               ? "Prijavi se za kupovinu"
                               : editedItem == null
                               ? "Dodaj u korpu"

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
-import 'package:mobilnesladoled/providers/cart_provider.dart';
+import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:mobilnesladoled/providers/wishlist_provider.dart';
 
 class HeartButtonWidget extends StatefulWidget {
@@ -31,7 +31,8 @@ class _HeartButtonWidgetState extends State<HeartButtonWidget> {
       child: IconButton(
         tooltip: isFavorite ? "Ukloni iz omiljenih" : "Dodaj u omiljene",
         onPressed: () {
-          if (!Provider.of<CartProvider>(context, listen: false).isLoggedIn) {
+          if (Provider.of<UserProvider>(context, listen: false).getUserModel ==
+              null) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
