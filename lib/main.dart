@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/wishlist_provider.dart';
+import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
+import 'package:mobilnesladoled/screens/inner_screen/wishlist.dart';
+import 'package:mobilnesladoled/screens/inner_screen/view_recently.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
@@ -23,6 +27,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => ProductsProvider()),
         ChangeNotifierProvider(create: (context) => CartProvider()),
+        ChangeNotifierProvider(create: (context) => WishlistProvider()),
+        ChangeNotifierProvider(create: (context) => ViewedProdProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -70,6 +76,9 @@ class MyApp extends StatelessWidget {
         ),
         home: const LoginScreen(),
         routes: {
+          WishlistScreen.routName: (context) => const WishlistScreen(),
+          ViewedRecentlyScreen.routName: (context) =>
+              const ViewedRecentlyScreen(),
           ProductDetailsScreen.routName: (context) =>
               const ProductDetailsScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),

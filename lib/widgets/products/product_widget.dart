@@ -1,5 +1,7 @@
 import 'package:mobilnesladoled/widgets/title_text.dart';
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
+import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
@@ -26,6 +28,10 @@ class _ProductWidgetState extends State<ProductWidget> {
             padding: const EdgeInsets.all(0.0),
             child: GestureDetector(
               onTap: () {
+                Provider.of<ViewedProdProvider>(
+                  context,
+                  listen: false,
+                ).addOrRemoveFromViewedProd(productId: widget.productId);
                 Navigator.pushNamed(
                   context,
                   ProductDetailsScreen.routName,
@@ -48,7 +54,7 @@ class _ProductWidgetState extends State<ProductWidget> {
                     padding: const EdgeInsets.all(2.0),
                     child: Row(
                       children: [
-                        Flexible(
+                        Expanded(
                           flex: 5,
                           child: TitlesTextWidget(
                             label: getCurrProduct.productTitle,
@@ -56,6 +62,7 @@ class _ProductWidgetState extends State<ProductWidget> {
                             maxLines: 2,
                           ),
                         ),
+                        HeartButtonWidget(productId: widget.productId),
                       ],
                     ),
                   ),

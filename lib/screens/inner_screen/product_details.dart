@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
+import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/consts/app_constants.dart';
@@ -105,6 +107,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           icon: const Icon(Icons.arrow_back_ios, size: 20),
         ),
         title: const Text("Ice Shop"),
+        actions: [
+          HeartButtonWidget(productId: getCurrProduct.productId, size: 26),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -258,6 +263,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       child: ElevatedButton(
                         onPressed: () {
                           if (!cartProvider.isLoggedIn) {
+                            Provider.of<ViewedProdProvider>(
+                              context,
+                              listen: false,
+                            ).clearViewedProds();
                             Navigator.pushNamedAndRemoveUntil(
                               context,
                               LoginScreen.routeName,

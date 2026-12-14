@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
+import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/models/product_model.dart';
@@ -16,6 +18,10 @@ class LatestArrivalProductsWidget extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: GestureDetector(
         onTap: () {
+          Provider.of<ViewedProdProvider>(
+            context,
+            listen: false,
+          ).addOrRemoveFromViewedProd(productId: productModel.productId);
           Navigator.pushNamed(
             context,
             ProductDetailsScreen.routName,
@@ -42,13 +48,12 @@ class LatestArrivalProductsWidget extends StatelessWidget {
               Flexible(
                 child: Column(
                   children: [
-                    const SizedBox(height: 5),
                     Text(
                       productModel.productTitle,
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 5),
+                    HeartButtonWidget(productId: productModel.productId),
                     FittedBox(
                       child: SubtitleTextWidget(
                         label: "${productModel.productPrice} RSD",
