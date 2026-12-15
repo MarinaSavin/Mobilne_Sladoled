@@ -7,19 +7,28 @@ class UserProvider with ChangeNotifier {
 
   UserModel? get getUserModel => _userModel;
 
-  void login(UserModel user) {
+  List<UserModel> get users => _users.values.toList();
+
+  void changeAccess(UserModel user, bool active) {
+    user.isActive = active;
+    notifyListeners();
+  }
+
+  bool login(UserModel user) {
     final email = user.userEmail.toLowerCase();
+    if (_users[email]?.isActive == false) return false;
     _users.putIfAbsent(email, () => user);
     _userModel = _users[email];
     notifyListeners();
+    return true;
   }
 
   bool emailInUse(String email) {
     return _users.containsKey(email.trim().toLowerCase());
   }
 
-  void updateProfile(String name, String email) {
-    final user = _userModel;
+  void updateProfile(String name, String email, {UserModel? account}) {
+    final user = account ?? _userModel;
     if (user == null) return;
     _users.remove(user.userEmail.toLowerCase());
     user.userName = name.trim();

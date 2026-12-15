@@ -4,7 +4,7 @@ import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
-import 'package:mobilnesladoled/consts/app_constants.dart';
+
 import 'package:mobilnesladoled/models/addon_model.dart';
 import 'package:mobilnesladoled/models/cart_model.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
@@ -93,7 +93,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
     if (getCurrProduct == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text("Ice Shop")),
+        appBar: AppBar(title: Text(productsProvider.shopName)),
         body: const Center(child: Text("Proizvod nije pronađen")),
       );
     }
@@ -108,7 +108,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           },
           icon: const Icon(Icons.arrow_back_ios, size: 20),
         ),
-        title: const Text("Ice Shop"),
+        title: Text(productsProvider.shopName),
         actions: [
           HeartButtonWidget(productId: getCurrProduct.productId, size: 26),
         ],
@@ -220,7 +220,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     ),
                   const SizedBox(height: 20),
                   const TitlesTextWidget(label: "Prelivi i dodaci"),
-                  for (final addon in AppConstants.addonsList)
+                  for (final addon in productsProvider.addons)
                     if (addon.isAvailable)
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,

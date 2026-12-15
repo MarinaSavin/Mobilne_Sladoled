@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 
 class ProductModel with ChangeNotifier {
-  final String productId,
-      productTitle,
-      productCategory,
-      productDescription,
-      productImage;
+  final String productId, productTitle, productDescription, productImage;
   final int productPrice;
-  final bool isAvailable;
+  String productCategory;
+  bool isAvailable;
   final List<String> allergens;
   final DateTime? createdAt;
 

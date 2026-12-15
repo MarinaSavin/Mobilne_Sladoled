@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/screens/admin/admin_screen.dart';
 import 'package:mobilnesladoled/consts/validator.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
 import 'package:mobilnesladoled/screens/root_screen.dart';
@@ -40,7 +41,15 @@ class _LoginScreenState extends State<LoginScreen> {
       userCart: [],
       userWish: [],
     );
-    Provider.of<UserProvider>(context, listen: false).login(user);
+    final loggedIn = Provider.of<UserProvider>(
+      context,
+      listen: false,
+    ).login(user);
+    if (!loggedIn) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text("Nalog je deaktiviran.")));
+      return;
+    }
     Navigator.pushNamedAndRemoveUntil(
       context,
       RootScreen.routeName,
@@ -117,10 +126,15 @@ class _LoginScreenState extends State<LoginScreen> {
               Navigator.pushNamed(context, RegisterScreen.routName),
           child: const Text("Nemaš nalog? Registruj se"),
         ),
-        const Text(
-          "Probni režim • Koristi izmišljene podatke",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12),
+        TextButton.icon(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AdminScreen()),
+            );
+          },
+          icon: const Icon(Icons.admin_panel_settings_outlined),
+          label: const Text("Administrator"),
         ),
       ],
     );

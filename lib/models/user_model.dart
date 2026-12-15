@@ -8,7 +8,8 @@ class UserModel with ChangeNotifier {
   final DateTime createdAt;
   final List<CartModel> userCart;
   final List<WishlistModel> userWish;
-  final bool isAdmin, isActive;
+  final bool isAdmin;
+  bool isActive;
   UserModel({
     required this.userId,
     required this.userName,

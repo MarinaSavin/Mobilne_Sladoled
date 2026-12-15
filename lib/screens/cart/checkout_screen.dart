@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:mobilnesladoled/providers/order_provider.dart';
@@ -87,7 +88,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: OrderItemWidget(item: item),
             ),
           const SizedBox(height: 16),
-          const TitlesTextWidget(label: "Preuzimanje u lokalu"),
+          TitlesTextWidget(
+            label: Provider.of<ProductsProvider>(context).shopName,
+          ),
+          Text(Provider.of<ProductsProvider>(context).shopInfo),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.schedule),

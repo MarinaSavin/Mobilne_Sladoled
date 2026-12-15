@@ -21,70 +21,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  void editProfile(UserModel user) {
-    final formKey = GlobalKey<FormState>();
-    final userProvider = Provider.of<UserProvider>(context, listen: false);
-    String name = user.userName;
-    String email = user.userEmail;
-    showDialog<void>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text("Izmeni profil"),
-          scrollable: true,
-          content: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  initialValue: name,
-                  decoration: const InputDecoration(labelText: "Ime i prezime"),
-                  validator: MyValidators.displayNamevalidator,
-                  onChanged: (value) {
-                    name = value;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  initialValue: email,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(labelText: "Email adresa"),
-                  validator: (value) {
-                    if (email.trim().toLowerCase() !=
-                            user.userEmail.toLowerCase() &&
-                        userProvider.emailInUse(email)) {
-                      return "Adresa je zauzeta";
-                    }
-                    return MyValidators.emailValidator(value);
-                  },
-                  onChanged: (value) {
-                    email = value;
-                  },
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text("Otkaži"),
-            ),
-            TextButton(
-              onPressed: () {
-                if (formKey.currentState!.validate()) {
-                  userProvider.updateProfile(name, email);
-                  Navigator.pop(context);
-                }
-              },
-              child: const Text("Sačuvaj"),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
@@ -101,7 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (user != null) Text(user.userEmail),
               if (user != null) ...[
                 TextButton.icon(
-                  onPressed: () => editProfile(user),
+                  onPressed: () => editProfile(context, user),
                   icon: const Icon(Icons.edit_outlined),
                   label: const Text("Izmeni profil"),
                 ),
@@ -182,4 +118,68 @@ class CustomListTile extends StatelessWidget {
       trailing: const Icon(Icons.arrow_forward_ios_rounded),
     );
   }
+}
+
+void editProfile(BuildContext context, UserModel user) {
+  final formKey = GlobalKey<FormState>();
+  final userProvider = Provider.of<UserProvider>(context, listen: false);
+  String name = user.userName;
+  String email = user.userEmail;
+  showDialog<void>(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text("Izmeni profil"),
+        scrollable: true,
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                initialValue: name,
+                decoration: const InputDecoration(labelText: "Ime i prezime"),
+                validator: MyValidators.displayNamevalidator,
+                onChanged: (value) {
+                  name = value;
+                },
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: "Email adresa"),
+                validator: (value) {
+                  if (email.trim().toLowerCase() !=
+                          user.userEmail.toLowerCase() &&
+                      userProvider.emailInUse(email)) {
+                    return "Adresa je zauzeta";
+                  }
+                  return MyValidators.emailValidator(value);
+                },
+                onChanged: (value) {
+                  email = value;
+                },
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Otkaži"),
+          ),
+          TextButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                userProvider.updateProfile(name, email, account: user);
+                Navigator.pop(context);
+              }
+            },
+            child: const Text("Sačuvaj"),
+          ),
+        ],
+      );
+    },
+  );
 }

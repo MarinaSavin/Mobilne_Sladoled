@@ -1,8 +1,76 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/consts/app_constants.dart';
+import 'package:mobilnesladoled/models/categories_model.dart';
+import 'package:mobilnesladoled/models/addon_model.dart';
 import 'package:mobilnesladoled/models/product_model.dart';
 import 'package:mobilnesladoled/services/assets_manager.dart';
 
 class ProductsProvider with ChangeNotifier {
+  final categories = List.of(AppConstants.categoriesList);
+  final addons = List.of(AppConstants.addonsList);
+  String shopName = "Ice Shop";
+  String shopInfo = "Preuzimanje u lokalu";
+
+  void updateShop(String name, String info) {
+    shopName = name;
+    shopInfo = info;
+    notifyListeners();
+  }
+
+  void saveProduct(ProductModel product) {
+    final index = _products.indexWhere(
+      (item) => item.productId == product.productId,
+    );
+    if (index == -1) {
+      _products.insert(0, product);
+    } else {
+      _products[index] = product;
+    }
+    notifyListeners();
+  }
+
+  void removeProduct(ProductModel product) {
+    _products.remove(product);
+    notifyListeners();
+  }
+
+  void changeAvailability(ProductModel product, bool available) {
+    product.isAvailable = available;
+    notifyListeners();
+  }
+
+  void saveCategory(CategoriesModel category) {
+    final index = categories.indexWhere((item) => item.id == category.id);
+    if (index == -1) {
+      categories.add(category);
+    } else {
+      final oldName = categories[index].name;
+      for (final product in _products) {
+        if (product.productCategory == oldName) {
+          product.productCategory = category.name;
+        }
+      }
+      categories[index] = category;
+    }
+    notifyListeners();
+  }
+
+  void removeCategory(CategoriesModel category) {
+    categories.remove(category);
+    notifyListeners();
+  }
+
+  void updateAddon(AddonModel addon, bool available) {
+    final index = addons.indexOf(addon);
+    addons[index] = AddonModel(
+      id: addon.id,
+      name: addon.name,
+      price: addon.price,
+      isAvailable: available,
+    );
+    notifyListeners();
+  }
+
   final List<ProductModel> _products = [
     ProductModel(
       productId: "blueberry",
@@ -72,11 +140,7 @@ class ProductsProvider with ChangeNotifier {
 
   List<ProductModel> findByCategory({required String categoryName}) {
     List<ProductModel> categoryList = _products
-        .where(
-          (element) => element.productCategory.toLowerCase().contains(
-            categoryName.toLowerCase(),
-          ),
-        )
+        .where((element) => element.productCategory == categoryName)
         .toList();
     return categoryList;
   }

@@ -4,6 +4,18 @@ import 'package:mobilnesladoled/models/order_model.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
 
 class OrderProvider with ChangeNotifier {
+  static const statuses = [
+    "Primljeno",
+    "U pripremi",
+    "Spremno za preuzimanje",
+    "Preuzeto",
+  ];
+
+  void updateStatus(OrdersModel order, String status) {
+    order.status = status;
+    notifyListeners();
+  }
+
   final List<OrdersModel> orders = [];
   List<OrdersModel> get getOrders => orders;
 

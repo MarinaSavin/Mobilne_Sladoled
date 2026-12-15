@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/models/cart_model.dart';
 
 class OrdersModel with ChangeNotifier {
-  final String orderId, userId, userName, status;
+  final String orderId, userId, userName;
+  String status;
   final List<CartModel> items;
   final DateTime orderDate, pickupTime;
 

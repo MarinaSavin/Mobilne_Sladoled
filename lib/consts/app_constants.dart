@@ -10,10 +10,6 @@ class AppConstants {
     AddonModel(id: "4", name: "Šlag", price: 60),
   ];
 
-  static const List<String> bannersImages = [
-    AssetsManager.strawberry,
-    AssetsManager.mango,
-  ];
   static final List<CategoriesModel> categoriesList = [
     CategoriesModel(id: "1", name: "Voćni", image: AssetsManager.strawberry),
     CategoriesModel(id: "2", name: "Orašasti", image: AssetsManager.pistachio),
