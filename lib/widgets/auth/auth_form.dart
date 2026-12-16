@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/services/assets_manager.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/widgets/title_text.dart';
 
@@ -8,11 +9,11 @@ class AuthForm extends StatelessWidget {
     required this.title,
     required this.formKey,
     required this.children,
-    this.icon = Icons.icecream_rounded,
+    this.icon,
   });
 
   final String title;
-  final IconData icon;
+  final IconData? icon;
   final GlobalKey<FormState> formKey;
   final List<Widget> children;
 
@@ -33,13 +34,16 @@ class AuthForm extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    CircleAvatar(
-                      radius: 44,
-                      backgroundColor: AppColors.lightCardColor,
-                      child: Icon(
-                        icon,
-                        size: 52,
-                        color: AppColors.lightPrimary,
+                    Center(
+                      child: CircleAvatar(
+                        radius: 44,
+                        backgroundColor: AppColors.lightCardColor,
+                        backgroundImage: icon == null
+                            ? const AssetImage(AssetsManager.logo)
+                            : null,
+                        child: icon == null
+                            ? null
+                            : Icon(icon, size: 52, color: AppColors.lightPrimary),
                       ),
                     ),
                     const SizedBox(height: 16),

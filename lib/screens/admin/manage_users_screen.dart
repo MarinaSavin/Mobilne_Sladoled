@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/user_provider.dart';
-import 'package:mobilnesladoled/screens/profile_screen.dart';
 
 class ManageUsersScreen extends StatelessWidget {
   const ManageUsersScreen({super.key});
@@ -22,13 +21,6 @@ class ManageUsersScreen extends StatelessWidget {
                   title: Text(user.userName),
                   subtitle: Text(
                     "${user.userEmail}\n${user.isActive ? 'Aktivan nalog' : 'Deaktiviran nalog'}",
-                  ),
-                  secondary: IconButton(
-                    tooltip: "Izmeni korisnika",
-                    icon: const Icon(Icons.edit_outlined),
-                    onPressed: () {
-                      editProfile(context, user);
-                    },
                   ),
                   value: user.isActive,
                   onChanged: (value) {

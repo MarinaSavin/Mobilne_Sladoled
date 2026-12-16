@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/services/assets_manager.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
@@ -24,9 +25,9 @@ class HomeScreen extends StatelessWidget {
         .toList();
     return Scaffold(
       appBar: AppBar(
-        leading: const Icon(
-          Icons.icecream_rounded,
-          color: AppColors.lightPrimary,
+        leading: Padding(
+          padding: const EdgeInsets.all(4),
+          child: ClipOval(child: Image.asset(AssetsManager.logo)),
         ),
         title: TitlesTextWidget(label: productProvider.shopName),
         actions: [
@@ -48,8 +49,6 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(productProvider.shopInfo),
-                const SizedBox(height: 12),
                 if (banners.isNotEmpty)
                   SizedBox(
                     height: 180,

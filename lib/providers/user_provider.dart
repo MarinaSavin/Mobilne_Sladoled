@@ -16,11 +16,15 @@ class UserProvider with ChangeNotifier {
 
   bool login(UserModel user) {
     final email = user.userEmail.toLowerCase();
-    if (_users[email]?.isActive == false) return false;
+    if (isDeactivated(email)) return false;
     _users.putIfAbsent(email, () => user);
     _userModel = _users[email];
     notifyListeners();
     return true;
+  }
+
+  bool isDeactivated(String email) {
+    return _users[email.trim().toLowerCase()]?.isActive == false;
   }
 
   bool emailInUse(String email) {

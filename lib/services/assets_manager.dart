@@ -1,5 +1,6 @@
 class AssetsManager {
   static const String imagePath = "assets/images";
+  static const String logo = "$imagePath/logo.png";
   static const String strawberry = "$imagePath/strawberry.jpg";
   static const String pistachio = "$imagePath/pistachio.jpg";
   static const String chocolate = "$imagePath/chocolate.jpg";

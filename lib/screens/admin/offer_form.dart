@@ -23,6 +23,7 @@ class OfferForm extends StatefulWidget {
 class _OfferFormState extends State<OfferForm> {
   final formKey = GlobalKey<FormState>();
   final images = [
+    AssetsManager.logo,
     AssetsManager.strawberry,
     AssetsManager.pistachio,
     AssetsManager.chocolate,

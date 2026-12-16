@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/services/assets_manager.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:mobilnesladoled/widgets/subtitle_text.dart';
 import 'package:mobilnesladoled/widgets/title_text.dart';
@@ -29,11 +30,7 @@ class EmptyBagWidget extends StatelessWidget {
               const CircleAvatar(
                 radius: 60,
                 backgroundColor: AppColors.lightCardColor,
-                child: Icon(
-                  Icons.icecream_rounded,
-                  size: 72,
-                  color: AppColors.lightPrimary,
-                ),
+                backgroundImage: AssetImage(AssetsManager.logo),
               )
             else
               Image.asset(
