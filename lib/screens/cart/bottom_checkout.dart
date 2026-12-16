@@ -14,14 +14,22 @@ class CartBottomSheetWidget extends StatelessWidget {
     final cartProvider = Provider.of<CartProvider>(context);
     return Container(
       padding: const EdgeInsets.all(16),
-      color: AppColors.lightCardColor,
+      margin: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.lightCardColor,
+        borderRadius: BorderRadius.circular(24),
+      ),
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
         spacing: 10,
         runSpacing: 8,
         children: [
           SubtitleTextWidget(label: "Porcija: ${cartProvider.getQty()}"),
-          TitlesTextWidget(label: "Ukupno: ${cartProvider.getTotal()} RSD"),
+          TitlesTextWidget(
+            label: "Ukupno: ${cartProvider.getTotal()} RSD",
+            color: AppColors.lightPrimary,
+            fontSize: 23,
+          ),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(

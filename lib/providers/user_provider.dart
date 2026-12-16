@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/models/user_model.dart';
 
@@ -38,6 +40,12 @@ class UserProvider with ChangeNotifier {
     user.userName = name.trim();
     user.userEmail = email.trim();
     _users[user.userEmail.toLowerCase()] = user;
+    notifyListeners();
+  }
+
+  void updatePhoto(Uint8List image) {
+    if (_userModel == null) return;
+    _userModel!.profileImageBytes = image;
     notifyListeners();
   }
 

@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -19,7 +20,8 @@ class WishlistScreen extends StatelessWidget {
         .reversed
         .toList();
     return Scaffold(
-      appBar: AppBar(
+      appBar: shopAppBar(
+        context,
         title: TitlesTextWidget(
           label: "Omiljeni (${items.length})",
           fontSize: 18,

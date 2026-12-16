@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/user_provider.dart';
@@ -10,7 +11,7 @@ class ManageUsersScreen extends StatelessWidget {
     final provider = Provider.of<UserProvider>(context);
     final users = provider.users;
     return Scaffold(
-      appBar: AppBar(title: const Text("Korisnici")),
+      appBar: shopAppBar(context, title: const Text("Korisnici")),
       body: users.isEmpty
           ? const Center(child: Text("Još nema korisnika."))
           : ListView.builder(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/widgets/products/product_rating.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:provider/provider.dart';
@@ -53,6 +54,7 @@ class LatestArrivalProductsWidget extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    ProductRating(productId: productModel.productId),
                     HeartButtonWidget(productId: productModel.productId),
                     FittedBox(
                       child: SubtitleTextWidget(

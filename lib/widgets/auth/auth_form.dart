@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/services/assets_manager.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
@@ -20,37 +21,59 @@ class AuthForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: Navigator.canPop(context)
-          ? AppBar(backgroundColor: Colors.transparent)
-          : null,
+      appBar: shopAppBar(context),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Form(
-                key: formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(
-                      child: CircleAvatar(
-                        radius: 44,
-                        backgroundColor: AppColors.lightCardColor,
-                        backgroundImage: icon == null
-                            ? const AssetImage(AssetsManager.logo)
-                            : null,
-                        child: icon == null
-                            ? null
-                            : Icon(icon, size: 52, color: AppColors.lightPrimary),
+            padding: const EdgeInsets.all(12),
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 440),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x15492A34),
+                    blurRadius: 24,
+                    offset: Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  inputDecorationTheme: Theme.of(context).inputDecorationTheme
+                      .copyWith(fillColor: AppColors.lightScaffoldColor),
+                ),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: CircleAvatar(
+                          radius: 48,
+                          backgroundColor: AppColors.lightCardColor,
+                          backgroundImage: icon == null
+                              ? const AssetImage(AssetsManager.logo)
+                              : null,
+                          child: icon == null
+                              ? null
+                              : Icon(
+                                  icon,
+                                  size: 52,
+                                  color: AppColors.lightPrimary,
+                                ),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Center(child: TitlesTextWidget(label: title, fontSize: 26)),
-                    const SizedBox(height: 24),
-                    ...children,
-                  ],
+                      const SizedBox(height: 16),
+                      Center(
+                        child: TitlesTextWidget(label: title, fontSize: 26),
+                      ),
+                      const SizedBox(height: 24),
+                      ...children,
+                    ],
+                  ),
                 ),
               ),
             ),

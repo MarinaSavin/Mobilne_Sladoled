@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:mobilnesladoled/widgets/auth/image_picker_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +25,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _repeatPasswordController = TextEditingController();
   bool obscureText = true;
+  Uint8List? pickedImage;
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -44,7 +49,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       userId: DateTime.now().microsecondsSinceEpoch.toString(),
       userName: _nameController.text.trim(),
       userEmail: email,
-      userImage: "",
+      profileImageBytes: pickedImage,
       createdAt: DateTime.now(),
       userCart: [],
       userWish: [],
@@ -68,6 +73,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
           "Registruj se za poručivanje sladoleda.",
           textAlign: TextAlign.center,
         ),
+        const SizedBox(height: 12),
+        Center(
+          child: PickImageWidget(
+            pickedImage: pickedImage,
+            onChanged: (image) => setState(() => pickedImage = image),
+          ),
+        ),
+        if (pickedImage == null)
+          const Text("Dodaj fotografiju (opciono)", textAlign: TextAlign.center)
+        else
+          TextButton(
+            onPressed: () => setState(() => pickedImage = null),
+            child: const Text("Ukloni fotografiju"),
+          ),
         const SizedBox(height: 20),
         TextFormField(
           controller: _nameController,

@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:provider/provider.dart';
@@ -74,7 +75,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final cartProvider = Provider.of<CartProvider>(context);
     final user = Provider.of<UserProvider>(context).getUserModel;
     return Scaffold(
-      appBar: AppBar(
+      appBar: shopAppBar(
+        context,
         title: const TitlesTextWidget(label: "Potvrda porudžbine"),
       ),
       body: ListView(

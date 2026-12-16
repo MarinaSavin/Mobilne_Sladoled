@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/models/cart_model.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
@@ -21,6 +22,11 @@ class CartWidget extends StatelessWidget {
     if (getCurrProduct == null) return const SizedBox.shrink();
 
     return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      elevation: 3,
+      shadowColor: AppColors.chocolate.withAlpha(65),
+      surfaceTintColor: Colors.transparent,
       color: Colors.white,
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -91,7 +97,11 @@ class CartWidget extends StatelessWidget {
             ),
             Text(
               "${cartModel.quantity} × ${cartModel.unitPrice} RSD = ${cartModel.totalPrice} RSD",
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.lightPrimary,
+                fontSize: 16,
+              ),
             ),
           ],
         ),

@@ -8,6 +8,18 @@ import 'package:mobilnesladoled/services/assets_manager.dart';
 class ProductsProvider with ChangeNotifier {
   final categories = List.of(AppConstants.categoriesList);
   final addons = List.of(AppConstants.addonsList);
+  final Map<String, Map<String, int>> _ratings = {};
+
+  Map<String, int> ratingsFor(String productId) {
+    return _ratings[productId] ?? {};
+  }
+
+  void rateProduct(String productId, String userId, int stars) {
+    if (stars < 1 || stars > 5) return;
+    final ratings = _ratings.putIfAbsent(productId, () => {});
+    ratings[userId] = stars;
+    notifyListeners();
+  }
   String shopName = "Ice Shop";
   String shopInfo = "Preuzimanje u lokalu";
 
@@ -31,6 +43,7 @@ class ProductsProvider with ChangeNotifier {
 
   void removeProduct(ProductModel product) {
     _products.remove(product);
+    _ratings.remove(product.productId);
     notifyListeners();
   }
 

@@ -1,5 +1,5 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:mobilnesladoled/services/assets_manager.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/consts/app_colors.dart';
@@ -7,6 +7,7 @@ import 'package:mobilnesladoled/providers/products_provider.dart';
 import 'package:mobilnesladoled/screens/search_screen.dart';
 import 'package:mobilnesladoled/widgets/products/ctg_rounded_widget.dart';
 import 'package:mobilnesladoled/widgets/products/latest_arrival.dart';
+import 'package:mobilnesladoled/widgets/products/product_widget.dart';
 import 'package:mobilnesladoled/widgets/title_text.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,7 +16,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productProvider = Provider.of<ProductsProvider>(context);
-    final banners = productProvider.getProducts
+    final products = productProvider.getProducts;
+    final latestProducts = products.take(3).toList();
+    final banners = products
         .where(
           (product) =>
               product.isAvailable &&
@@ -24,11 +27,8 @@ class HomeScreen extends StatelessWidget {
         )
         .toList();
     return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(4),
-          child: ClipOval(child: Image.asset(AssetsManager.logo)),
-        ),
+      appBar: shopAppBar(
+        context,
         title: TitlesTextWidget(label: productProvider.shopName),
         actions: [
           IconButton(
@@ -51,9 +51,9 @@ class HomeScreen extends StatelessWidget {
               children: [
                 if (banners.isNotEmpty)
                   SizedBox(
-                    height: 180,
+                    height: 204,
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(28),
                       child: Swiper(
                         autoplay: banners.length > 1,
                         loop: banners.length > 1,
@@ -113,7 +113,14 @@ class HomeScreen extends StatelessWidget {
                                           maxLines: 2,
                                         ),
                                         const SizedBox(height: 8),
-                                        const Icon(Icons.arrow_forward_rounded),
+                                        const CircleAvatar(
+                                          radius: 18,
+                                          backgroundColor: Colors.white,
+                                          child: Icon(
+                                            Icons.arrow_forward_rounded,
+                                            color: AppColors.chocolate,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -121,7 +128,7 @@ class HomeScreen extends StatelessWidget {
                                 Expanded(
                                   child: Image.asset(
                                     banners[index].productImage,
-                                    height: 180,
+                                    height: 204,
                                     fit: BoxFit.cover,
                                   ),
                                 ),
@@ -133,36 +140,60 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 22),
+                const Center(child: TitlesTextWidget(label: "Kategorije")),
+                const SizedBox(height: 12),
+                Center(
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    runSpacing: 12,
+                    children: [
+                      for (final category in productProvider.categories)
+                        SizedBox(
+                          width: 92,
+                          child: CategoryRoundedWidget(
+                            image: category.image,
+                            name: category.name,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                const TitlesTextWidget(label: "Svi ukusi"),
+                const SizedBox(height: 10),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final columns = constraints.maxWidth >= 600 ? 3 : 2;
+                    final width =
+                        (constraints.maxWidth - 12 * (columns - 1)) / columns;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final product in products)
+                          SizedBox(
+                            width: width,
+                            child: ProductWidget(productId: product.productId),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 22),
                 const TitlesTextWidget(label: "Najnoviji ukusi"),
                 const SizedBox(height: 10),
                 SizedBox(
-                  height: 116,
+                  height: 148,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: productProvider.getProducts.length,
+                    itemCount: latestProducts.length,
                     itemBuilder: (context, index) {
                       return ChangeNotifierProvider.value(
-                        value: productProvider.getProducts[index],
+                        value: latestProducts[index],
                         child: const LatestArrivalProductsWidget(),
                       );
                     },
                   ),
-                ),
-                const SizedBox(height: 22),
-                const TitlesTextWidget(label: "Kategorije"),
-                const SizedBox(height: 14),
-                Wrap(
-                  runSpacing: 12,
-                  children: [
-                    for (final category in productProvider.categories)
-                      SizedBox(
-                        width: 96,
-                        child: CategoryRoundedWidget(
-                          image: category.image,
-                          name: category.name,
-                        ),
-                      ),
-                  ],
                 ),
               ],
             ),

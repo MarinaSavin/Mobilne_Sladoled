@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/consts/app_colors.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
 import 'package:mobilnesladoled/screens/cart/cart_screen.dart';
@@ -45,46 +46,53 @@ class _RootScreenState extends State<RootScreen> {
         controller: controller,
         children: screens,
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentScreen,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        height: 72,
-        onDestinationSelected: (index) {
-          setState(() {
-            currentScreen = index;
-          });
-          controller.jumpToPage(currentScreen);
-        },
-        destinations: [
-          const NavigationDestination(
-            selectedIcon: Icon(Icons.home),
-            icon: Icon(Icons.home_outlined),
-            label: "Početna",
-          ),
-          const NavigationDestination(
-            selectedIcon: Icon(Icons.search),
-            icon: Icon(Icons.search_outlined),
-            label: "Pretraga",
-          ),
-          NavigationDestination(
-            icon: Badge.count(
-              count: cartProvider.getQty(),
-              isLabelVisible: cartProvider.getQty() > 0,
-              child: Icon(
-                currentScreen == 2
-                    ? Icons.shopping_bag
-                    : Icons.shopping_bag_outlined,
-              ),
+      bottomNavigationBar: Material(
+        elevation: 10,
+        shadowColor: const Color(0x55492A34),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        clipBehavior: Clip.antiAlias,
+        child: NavigationBar(
+          selectedIndex: currentScreen,
+          backgroundColor: AppColors.lightCardColor,
+          indicatorColor: AppColors.mint,
+          elevation: 0,
+          height: 72,
+          onDestinationSelected: (index) {
+            setState(() {
+              currentScreen = index;
+            });
+            controller.jumpToPage(currentScreen);
+          },
+          destinations: [
+            const NavigationDestination(
+              selectedIcon: Icon(Icons.home),
+              icon: Icon(Icons.home_outlined),
+              label: "Početna",
             ),
-            label: "Korpa",
-          ),
-          const NavigationDestination(
-            selectedIcon: Icon(Icons.person),
-            icon: Icon(Icons.person_outlined),
-            label: "Profil",
-          ),
-        ],
+            const NavigationDestination(
+              selectedIcon: Icon(Icons.search),
+              icon: Icon(Icons.search_outlined),
+              label: "Pretraga",
+            ),
+            NavigationDestination(
+              icon: Badge.count(
+                count: cartProvider.getQty(),
+                isLabelVisible: cartProvider.getQty() > 0,
+                child: Icon(
+                  currentScreen == 2
+                      ? Icons.shopping_bag
+                      : Icons.shopping_bag_outlined,
+                ),
+              ),
+              label: "Korpa",
+            ),
+            const NavigationDestination(
+              selectedIcon: Icon(Icons.person),
+              icon: Icon(Icons.person_outlined),
+              label: "Profil",
+            ),
+          ],
+        ),
       ),
     );
   }

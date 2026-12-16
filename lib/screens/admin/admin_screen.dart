@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/products_provider.dart';
@@ -39,7 +40,7 @@ class AdminScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = Provider.of<ProductsProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: const Text("Administrator")),
+      appBar: shopAppBar(context, title: const Text("Administrator")),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [

@@ -1,4 +1,6 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/widgets/products/product_rating.dart';
 import 'package:mobilnesladoled/providers/user_provider.dart';
 import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
@@ -80,6 +82,29 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
+  Widget optionCard(String title, List<Widget> children) {
+    return Card(
+      elevation: 0,
+      color: Colors.white,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: const BorderSide(color: AppColors.lightCardColor),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TitlesTextWidget(label: title, fontSize: 18),
+            const SizedBox(height: 8),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -93,21 +118,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
     if (getCurrProduct == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(productsProvider.shopName)),
+        appBar: shopAppBar(context, title: Text(productsProvider.shopName)),
         body: const Center(child: Text("Proizvod nije pronađen")),
       );
     }
 
     final cartItem = createCartItem(getCurrProduct);
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(Icons.arrow_back_ios, size: 20),
-        ),
+      appBar: shopAppBar(
+        context,
         title: Text(productsProvider.shopName),
         actions: [
           HeartButtonWidget(productId: getCurrProduct.productId, size: 26),
@@ -152,6 +171,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   fontSize: 15,
                 ),
                 const SizedBox(height: 8),
+                ProductRating(productId: productId, showDetails: true),
+                const SizedBox(height: 8),
                 SubtitleTextWidget(label: getCurrProduct.productDescription),
                 if (getCurrProduct.allergens.isNotEmpty)
                   Text("Alergeni: ${getCurrProduct.allergens.join(', ')}"),
@@ -159,84 +180,87 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 if (!getCurrProduct.isAvailable)
                   const TitlesTextWidget(label: "Trenutno nedostupno")
                 else ...[
-                  const TitlesTextWidget(label: "Pakovanje"),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final option in ["Čašica", "Kornet"])
-                        ChoiceChip(
-                          label: Text(option),
-                          selected: packaging == option,
-                          onSelected: (value) {
-                            setState(() {
-                              packaging = option;
-                            });
-                          },
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  const TitlesTextWidget(label: "Veličina porcije"),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (int number = 1; number <= 3; number++)
-                        ChoiceChip(
-                          label: Text(
-                            number == 1 ? "1 kugla" : "$number kugle",
+                  optionCard("Pakovanje", [
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final option in ["Čašica", "Kornet"])
+                          ChoiceChip(
+                            label: Text(option),
+                            selected: packaging == option,
+                            onSelected: (value) {
+                              setState(() {
+                                packaging = option;
+                              });
+                            },
                           ),
-                          selected: extraScoops.length + 1 == number,
-                          onSelected: (value) {
-                            changePortion(number, getCurrProduct);
-                          },
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  SubtitleTextWidget(
-                    label: "1. kugla – ${getCurrProduct.productTitle}",
-                  ),
-                  for (int index = 0; index < extraScoops.length; index++)
-                    DropdownButton<ProductModel>(
-                      isExpanded: true,
-                      value: extraScoops[index],
-                      items: [
-                        for (final product in productsProvider.getProducts)
-                          if (product.isAvailable)
-                            DropdownMenuItem(
-                              value: product,
-                              child: Text(
-                                "${index + 2}. kugla – ${product.productTitle} (${product.productPrice} RSD)",
-                              ),
-                            ),
                       ],
-                      onChanged: (product) {
-                        if (product != null) {
-                          setState(() {
-                            extraScoops[index] = product;
-                          });
-                        }
-                      },
                     ),
-                  const SizedBox(height: 20),
-                  const TitlesTextWidget(label: "Prelivi i dodaci"),
-                  for (final addon in productsProvider.addons)
-                    if (addon.isAvailable)
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(addon.name),
-                        subtitle: Text("+ ${addon.price} RSD"),
-                        value: selectedAddons.contains(addon),
-                        onChanged: (value) {
-                          setState(() {
-                            if (value == true) {
-                              selectedAddons.add(addon);
-                            } else {
-                              selectedAddons.remove(addon);
-                            }
-                          });
+                  ]),
+                  optionCard("Veličina porcije", [
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (int number = 1; number <= 3; number++)
+                          ChoiceChip(
+                            label: Text(
+                              number == 1 ? "1 kugla" : "$number kugle",
+                            ),
+                            selected: extraScoops.length + 1 == number,
+                            onSelected: (value) {
+                              changePortion(number, getCurrProduct);
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    SubtitleTextWidget(
+                      label: "1. kugla – ${getCurrProduct.productTitle}",
+                    ),
+                    for (int index = 0; index < extraScoops.length; index++)
+                      DropdownButton<ProductModel>(
+                        isExpanded: true,
+                        value: extraScoops[index],
+                        items: [
+                          for (final product in productsProvider.getProducts)
+                            if (product.isAvailable)
+                              DropdownMenuItem(
+                                value: product,
+                                child: Text(
+                                  "${index + 2}. kugla – ${product.productTitle} (${product.productPrice} RSD)",
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                        ],
+                        onChanged: (product) {
+                          if (product != null) {
+                            setState(() {
+                              extraScoops[index] = product;
+                            });
+                          }
                         },
                       ),
+                  ]),
+                  if (productsProvider.addons.any((addon) => addon.isAvailable))
+                    optionCard("Prelivi i dodaci", [
+                      for (final addon in productsProvider.addons)
+                        if (addon.isAvailable)
+                          CheckboxListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(addon.name),
+                            subtitle: Text("+ ${addon.price} RSD"),
+                            value: selectedAddons.contains(addon),
+                            onChanged: (value) {
+                              setState(() {
+                                if (value == true) {
+                                  selectedAddons.add(addon);
+                                } else {
+                                  selectedAddons.remove(addon);
+                                }
+                              });
+                            },
+                          ),
+                    ]),
                 ],
               ],
             ),

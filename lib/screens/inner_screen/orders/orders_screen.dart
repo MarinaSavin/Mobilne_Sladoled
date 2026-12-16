@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/order_provider.dart';
@@ -22,7 +23,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final user = Provider.of<UserProvider>(context).getUserModel;
     final orders = ordersProvider.findByUserId(user?.userId ?? "");
     return Scaffold(
-      appBar: AppBar(title: const TitlesTextWidget(label: "Moje porudžbine")),
+      appBar: shopAppBar(
+        context,
+        title: const TitlesTextWidget(label: "Moje porudžbine"),
+      ),
       body: orders.isEmpty
           ? EmptyBagWidget(
               title: "Nema porudžbina",

@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -46,7 +47,7 @@ class _SearchScreenState extends State<SearchScreen> {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(passedCategory ?? "Pretraga")),
+        appBar: shopAppBar(context, title: Text(passedCategory ?? "Pretraga")),
         body: productList.isEmpty
             ? const Center(
                 child: TitlesTextWidget(label: "Nema pronađenih ukusa"),

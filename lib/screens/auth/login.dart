@@ -36,7 +36,6 @@ class _LoginScreenState extends State<LoginScreen> {
       userId: DateTime.now().microsecondsSinceEpoch.toString(),
       userName: email.split('@').first,
       userEmail: email,
-      userImage: "",
       createdAt: DateTime.now(),
       userCart: [],
       userWish: [],

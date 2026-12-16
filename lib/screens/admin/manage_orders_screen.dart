@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/order_provider.dart';
@@ -11,7 +12,7 @@ class ManageOrdersScreen extends StatelessWidget {
     final provider = Provider.of<OrderProvider>(context);
     final orders = provider.getOrders;
     return Scaffold(
-      appBar: AppBar(title: const Text("Porudžbine")),
+      appBar: shopAppBar(context, title: const Text("Porudžbine")),
       body: orders.isEmpty
           ? const Center(child: Text("Nema pristiglih porudžbina."))
           : ListView.builder(

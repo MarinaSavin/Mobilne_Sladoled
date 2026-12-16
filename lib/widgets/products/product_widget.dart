@@ -1,4 +1,5 @@
 import 'package:mobilnesladoled/widgets/title_text.dart';
+import 'package:mobilnesladoled/widgets/products/product_rating.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnesladoled/providers/viewed_recently_provider.dart';
 import 'package:mobilnesladoled/widgets/products/heart_btn.dart';
@@ -21,11 +22,18 @@ class _ProductWidgetState extends State<ProductWidget> {
   Widget build(BuildContext context) {
     final productsProvider = Provider.of<ProductsProvider>(context);
     final getCurrProduct = productsProvider.findByProductId(widget.productId);
-    Size size = MediaQuery.of(context).size;
     return getCurrProduct == null
         ? const SizedBox.shrink()
-        : Padding(
-            padding: const EdgeInsets.all(0.0),
+        : Card(
+            margin: EdgeInsets.zero,
+            color: Colors.white,
+            surfaceTintColor: Colors.transparent,
+            shadowColor: AppColors.chocolate.withAlpha(65),
+            elevation: 4,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+            ),
             child: GestureDetector(
               onTap: () {
                 Provider.of<ViewedProdProvider>(
@@ -40,35 +48,71 @@ class _ProductWidgetState extends State<ProductWidget> {
               },
               child: Column(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
-                    child: Image.asset(
-                      getCurrProduct.productImage,
-                      fit: BoxFit.cover,
-                      height: size.height * 0.22,
-                      width: double.infinity,
-                    ),
-                  ),
-                  const SizedBox(height: 12.0),
-                  Padding(
-                    padding: const EdgeInsets.all(2.0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          flex: 5,
-                          child: TitlesTextWidget(
-                            label: getCurrProduct.productTitle,
-                            fontSize: 18,
-                            maxLines: 2,
+                  Stack(
+                    children: [
+                      AspectRatio(
+                        aspectRatio: 1.15,
+                        child: Image.asset(
+                          getCurrProduct.productImage,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      if (productsProvider.getProducts
+                          .take(3)
+                          .contains(getCurrProduct))
+                        Positioned(
+                          left: 8,
+                          top: 12,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.lightPrimary,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: const Text(
+                              "NOVO",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         ),
-                        HeartButtonWidget(productId: widget.productId),
+                      Positioned(
+                        right: 6,
+                        top: 6,
+                        child: HeartButtonWidget(
+                          productId: widget.productId,
+                          bkgColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TitlesTextWidget(
+                          label: getCurrProduct.productTitle,
+                          fontSize: 18,
+                          maxLines: 1,
+                        ),
+                        const SizedBox(height: 4),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: ProductRating(productId: widget.productId),
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 6.0),
                   Padding(
-                    padding: const EdgeInsets.all(2.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

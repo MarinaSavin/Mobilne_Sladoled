@@ -1,3 +1,4 @@
+import 'package:mobilnesladoled/widgets/shop_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/providers/cart_provider.dart';
@@ -21,7 +22,8 @@ class _CartScreenState extends State<CartScreen> {
     final items = cartProvider.getCartitems.values.toList();
     if (items.isNotEmpty) {
       return Scaffold(
-        appBar: AppBar(
+        appBar: shopAppBar(
+          context,
           title: const TitlesTextWidget(label: "Korpa"),
           actions: [
             IconButton(
@@ -67,7 +69,10 @@ class _CartScreenState extends State<CartScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const TitlesTextWidget(label: "Korpa")),
+      appBar: shopAppBar(
+        context,
+        title: const TitlesTextWidget(label: "Korpa"),
+      ),
       body: EmptyBagWidget(
         title: "Korpa je prazna",
         subtitle: "Izaberi omiljene ukuse sladoleda.",

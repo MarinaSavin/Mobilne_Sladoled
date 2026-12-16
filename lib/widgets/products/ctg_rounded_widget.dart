@@ -4,8 +4,11 @@ import 'package:mobilnesladoled/widgets/subtitle_text.dart';
 
 class CategoryRoundedWidget extends StatelessWidget {
   final String image, name;
-  const CategoryRoundedWidget(
-      {super.key, required this.image, required this.name});
+  const CategoryRoundedWidget({
+    super.key,
+    required this.image,
+    required this.name,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,19 +18,17 @@ class CategoryRoundedWidget extends StatelessWidget {
       },
       child: Column(
         children: [
-          Image.asset(
-            image,
-            height: 50,
-            width: 50,
+          CircleAvatar(
+            radius: 32,
+            backgroundColor: Colors.white,
+            child: CircleAvatar(radius: 28, backgroundImage: AssetImage(image)),
           ),
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           SubtitleTextWidget(
             label: name,
             fontSize: 14,
             fontWeight: FontWeight.bold,
-          )
+          ),
         ],
       ),
     );
