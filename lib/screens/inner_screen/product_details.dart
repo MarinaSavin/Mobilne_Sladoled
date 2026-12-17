@@ -142,8 +142,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    getCurrProduct.productImage,
+                  child: Image(
+                    image: getCurrProduct.photo,
                     height: size.height * 0.38,
                     width: double.infinity,
                     fit: BoxFit.cover,

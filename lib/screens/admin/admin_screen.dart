@@ -101,7 +101,7 @@ class AdminScreen extends StatelessWidget {
               for (final category in provider.categories)
                 ListTile(
                   leading: CircleAvatar(
-                    backgroundImage: AssetImage(category.image),
+                    backgroundImage: category.photo,
                   ),
                   title: Text(category.name),
                   onTap: () {
@@ -177,7 +177,7 @@ class AdminScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: CircleAvatar(
-                      backgroundImage: AssetImage(product.productImage),
+                      backgroundImage: product.photo,
                     ),
                     title: Text(product.productTitle),
                     subtitle: Text(

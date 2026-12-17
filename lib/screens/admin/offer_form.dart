@@ -1,4 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:mobilnesladoled/consts/app_colors.dart';
+import 'package:mobilnesladoled/widgets/auth/image_picker_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnesladoled/models/categories_model.dart';
 import 'package:mobilnesladoled/models/product_model.dart';
@@ -34,6 +38,7 @@ class _OfferFormState extends State<OfferForm> {
   ];
   late String name, description, image, price, allergens;
   String? categoryName;
+  Uint8List? imageBytes;
 
   @override
   void initState() {
@@ -47,6 +52,7 @@ class _OfferFormState extends State<OfferForm> {
         : widget.product?.productDescription ?? "";
     image =
         widget.product?.productImage ?? widget.category?.image ?? images.first;
+    imageBytes = widget.product?.imageBytes ?? widget.category?.imageBytes;
     price = widget.product?.productPrice.toString() ?? "";
     allergens = widget.product?.allergens.join(", ") ?? "";
     categoryName = widget.product?.productCategory;
@@ -64,6 +70,7 @@ class _OfferFormState extends State<OfferForm> {
           id: widget.category?.id ?? id,
           name: name.trim(),
           image: image,
+          imageBytes: imageBytes,
         ),
       );
     } else {
@@ -74,6 +81,7 @@ class _OfferFormState extends State<OfferForm> {
           productDescription: description.trim(),
           productPrice: int.parse(price.trim()),
           productImage: image,
+          imageBytes: imageBytes,
           productCategory: categoryName!,
           allergens: allergens
               .split(',')
@@ -93,19 +101,28 @@ class _OfferFormState extends State<OfferForm> {
     final provider = Provider.of<ProductsProvider>(context);
     return AlertDialog(
       scrollable: true,
+      backgroundColor: AppColors.lightScaffoldColor,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+      titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      contentPadding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       title: Text(
         widget.shop
             ? "Podaci o lokalu"
             : widget.categoryMode
-            ? "Kategorija"
-            : "Ukus",
+            ? (widget.category == null
+                  ? "Dodaj kategoriju"
+                  : "Izmeni kategoriju")
+            : (widget.product == null ? "Dodaj ukus" : "Izmeni ukus"),
       ),
       content: SizedBox(
-        width: 380,
+        width: 430,
         child: Form(
           key: formKey,
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 18,
             children: [
               TextFormField(
                 initialValue: name,
@@ -136,7 +153,6 @@ class _OfferFormState extends State<OfferForm> {
                 },
               ),
               if (!widget.categoryMode) ...[
-                const SizedBox(height: 10),
                 TextFormField(
                   initialValue: description,
                   maxLines: 2,
@@ -151,7 +167,6 @@ class _OfferFormState extends State<OfferForm> {
                 ),
               ],
               if (!widget.categoryMode && !widget.shop) ...[
-                const SizedBox(height: 10),
                 TextFormField(
                   initialValue: price,
                   keyboardType: TextInputType.number,
@@ -168,6 +183,7 @@ class _OfferFormState extends State<OfferForm> {
                   },
                 ),
                 DropdownButtonFormField<String>(
+                  decoration: const InputDecoration(labelText: "Kategorija"),
                   initialValue: categoryName,
                   isExpanded: true,
                   hint: const Text("Izaberi kategoriju"),
@@ -195,23 +211,56 @@ class _OfferFormState extends State<OfferForm> {
                 ),
               ],
               if (!widget.shop) ...[
-                const SizedBox(height: 12),
-                const Text("Izaberi fotografiju"),
+                const Text(
+                  "Fotografija",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image(
+                        image: imageBytes == null
+                            ? AssetImage(image)
+                            : MemoryImage(imageBytes!),
+                        width: 72,
+                        height: 72,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          PickImageWidget.pickImage(context, (bytes) {
+                            setState(() => imageBytes = bytes);
+                          });
+                        },
+                        icon: const Icon(Icons.photo_library_outlined),
+                        label: const Text("Izaberi iz galerije"),
+                      ),
+                    ),
+                  ],
+                ),
                 Wrap(
+                  alignment: WrapAlignment.center,
+                  runSpacing: 4,
                   children: [
                     for (final path in images)
                       IconButton(
+                        padding: const EdgeInsets.all(4),
                         onPressed: () {
                           setState(() {
+                            imageBytes = null;
                             image = path;
                           });
                         },
                         icon: CircleAvatar(
                           backgroundImage: AssetImage(path),
-                          child: image == path
+                          child: imageBytes == null && image == path
                               ? const Icon(
                                   Icons.check_circle,
-                                  color: Colors.white,
+                                  color: AppColors.lightPrimary,
                                 )
                               : null,
                         ),
@@ -228,7 +277,7 @@ class _OfferFormState extends State<OfferForm> {
           onPressed: () => Navigator.pop(context),
           child: const Text("Otkaži"),
         ),
-        TextButton(onPressed: save, child: const Text("Sačuvaj")),
+        ElevatedButton(onPressed: save, child: const Text("Sačuvaj")),
       ],
     );
   }

@@ -37,8 +37,8 @@ class CartWidget extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    getCurrProduct.productImage,
+                  child: Image(
+                    image: getCurrProduct.photo,
                     width: 64,
                     height: 64,
                   ),

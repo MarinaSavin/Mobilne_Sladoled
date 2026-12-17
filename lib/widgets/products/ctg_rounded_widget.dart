@@ -3,7 +3,8 @@ import 'package:mobilnesladoled/screens/search_screen.dart';
 import 'package:mobilnesladoled/widgets/subtitle_text.dart';
 
 class CategoryRoundedWidget extends StatelessWidget {
-  final String image, name;
+  final ImageProvider image;
+  final String name;
   const CategoryRoundedWidget({
     super.key,
     required this.image,
@@ -21,7 +22,7 @@ class CategoryRoundedWidget extends StatelessWidget {
           CircleAvatar(
             radius: 32,
             backgroundColor: Colors.white,
-            child: CircleAvatar(radius: 28, backgroundImage: AssetImage(image)),
+            child: CircleAvatar(radius: 28, backgroundImage: image),
           ),
           const SizedBox(height: 5),
           SubtitleTextWidget(

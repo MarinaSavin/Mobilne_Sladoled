@@ -11,7 +11,10 @@ class PickImageWidget extends StatelessWidget {
   final Uint8List? pickedImage;
   final ValueChanged<Uint8List> onChanged;
 
-  Future<void> pickImage(BuildContext context) async {
+  static Future<void> pickImage(
+    BuildContext context,
+    ValueChanged<Uint8List> onChanged,
+  ) async {
     try {
       final file = await ImagePicker().pickImage(
         source: ImageSource.gallery,
@@ -40,7 +43,7 @@ class PickImageWidget extends StatelessWidget {
     return Tooltip(
       message: "Izaberi profilnu fotografiju",
       child: InkWell(
-        onTap: () => pickImage(context),
+        onTap: () => pickImage(context, onChanged),
         borderRadius: BorderRadius.circular(24),
         child: Stack(
           children: [

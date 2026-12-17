@@ -126,8 +126,8 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Expanded(
-                                  child: Image.asset(
-                                    banners[index].productImage,
+                                  child: Image(
+                                    image: banners[index].photo,
                                     height: 204,
                                     fit: BoxFit.cover,
                                   ),
@@ -151,7 +151,7 @@ class HomeScreen extends StatelessWidget {
                         SizedBox(
                           width: 92,
                           child: CategoryRoundedWidget(
-                            image: category.image,
+                            image: category.photo,
                             name: category.name,
                           ),
                         ),

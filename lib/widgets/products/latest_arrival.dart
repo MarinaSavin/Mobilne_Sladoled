@@ -37,8 +37,8 @@ class LatestArrivalProductsWidget extends StatelessWidget {
               Flexible(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12.0),
-                  child: Image.asset(
-                    productModel.productImage,
+                  child: Image(
+                    image: productModel.photo,
                     fit: BoxFit.cover,
                     height: 100,
                     width: 100,

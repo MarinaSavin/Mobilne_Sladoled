@@ -52,8 +52,8 @@ class _ProductWidgetState extends State<ProductWidget> {
                     children: [
                       AspectRatio(
                         aspectRatio: 1.15,
-                        child: Image.asset(
-                          getCurrProduct.productImage,
+                        child: Image(
+                          image: getCurrProduct.photo,
                           fit: BoxFit.cover,
                         ),
                       ),
